@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ひとコマ</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ひとコマ">
+<meta name="claude:search" content="漫画家・イラストレーター・アニメーター志望向けの、短文投稿型SNS風の試作版。絵や進捗を投稿し、いいねや返信を試せて、目標の進み具合とバッジを記録する。漫画原稿風の見た目。データはこの端末内だけに保存され、ほかの投稿はサンプル。">
+<style>
+:root{--bg:#eef3ff;--card:#fff;--ink:#17214a;--sub:#5a6489;--main:#3346d3;--on:#fff;--sun:#ffd84d;box-sizing:border-box;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#10152e;--card:#1b2246;--ink:#eef1ff;--sub:#aab3da;--main:#8e9cff;--on:#10152e;--sun:#6b5710}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#10152e;--card:#1b2246;--ink:#eef1ff;--sub:#aab3da;--main:#8e9cff;--on:#10152e;--sun:#6b5710}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Hiragino Maru Gothic ProN",sans-serif}
+main{max-width:480px;margin:auto;padding:16px}h1{margin:0;font-size:24px}h2{font-size:17px;margin:24px 0 8px}small{color:var(--sub)}
+.c{background:var(--card);border-radius:14px;padding:14px;margin:8px 0;overflow-wrap:anywhere}
+#goal{background:var(--sun);font-size:19px}
+input{width:100%;font:inherit;padding:10px;border:2px solid var(--main);border-radius:10px;background:var(--card);color:var(--ink);margin:6px 0}
+button{font:inherit;border:0;border-radius:99px;padding:8px 14px;background:var(--main);color:var(--on);margin:4px 4px 0 0}
+nav{display:flex;margin-top:12px}nav button{flex:1;background:var(--card);color:var(--ink)}nav button[aria-pressed=true]{background:var(--main);color:var(--on)}
+body{background-image:radial-gradient(color-mix(in srgb,var(--ink) 16%,transparent) 1px,transparent 1.5px);background-size:8px 8px;font-family:"Hiragino Maru Gothic ProN",sans-serif}
+header{position:relative;background:repeating-conic-gradient(from 0deg at 85% 50%,var(--card) 0 4deg,var(--ink) 4deg 4.6deg,var(--card) 4.6deg 9deg);border:3px solid var(--ink);box-shadow:5px 5px 0 var(--ink);padding:18px 12px;transform:rotate(-1deg)}
+h1{font-size:40px;font-weight:900;line-height:1.2;display:inline-block;background:var(--card);padding:0 10px;border:3px solid var(--ink)}
+header small{display:block;background:var(--card);color:var(--ink);margin-top:8px;padding:2px 6px}
+h2{display:table;background:var(--ink);color:var(--card);padding:2px 12px;transform:skew(-8deg)}
+.c{border:3px solid var(--ink);border-radius:2px;box-shadow:4px 4px 0 var(--ink);margin:12px 0}
+#goal{position:relative;border-radius:40px;text-align:center;font-weight:900;box-shadow:none;margin-bottom:24px}
+#goal::after{content:"";position:absolute;left:36px;bottom:-12px;width:18px;height:18px;background:var(--sun);border:solid var(--ink);border-width:0 3px 3px 0;transform:rotate(45deg)}
+button{border:2px solid var(--ink);box-shadow:2px 2px 0 var(--ink);font-weight:700}
+button:active{transform:translate(2px,2px);box-shadow:none}
+input{border:2px solid var(--ink);border-radius:2px}
+.c img{border:2px solid var(--ink)!important;border-radius:0!important}
+select,textarea{width:100%;font:inherit;padding:10px;border:2px solid var(--ink);background:var(--card);color:var(--ink);margin:6px 0}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:2;gap:6px}
+progress{width:100%;height:16px;accent-color:var(--main)}
+nav{flex-wrap:wrap}nav button{flex:1 0 30%}
+.av{width:40px;height:40px;border-radius:50%;border:2px solid var(--ink)!important;object-fit:cover;vertical-align:middle;display:inline-grid;place-items:center;margin-right:6px;background:var(--sun)}
+.c img.av{border-radius:50%!important}
+body{font-size:14px;line-height:1.5}main{padding:8px}header{padding:6px 10px;box-shadow:3px 3px 0 var(--ink)}h1{font-size:22px;border-width:2px}header small{display:none}h2{font-size:14px;margin:12px 0 4px}
+.c{padding:8px;margin:6px 0;border-width:2px;box-shadow:2px 2px 0 var(--ink)}
+nav{flex-wrap:nowrap;gap:2px;margin-top:8px}nav button{flex:1;padding:6px 0;font-size:12px;margin:0}
+button{padding:4px 10px;font-size:13px}input,textarea,select{padding:6px;margin:3px 0}.av{width:30px;height:30px}
+details{display:inline}summary{display:inline-block;cursor:pointer;padding:4px 8px}.c img:not(.av){max-height:240px;object-fit:contain}
+body{overscroll-behavior-y:contain}
+body>main>nav{flex-wrap:wrap}body>main>nav button{flex:1 0 24%}
+.b{margin:6px 0 6px auto;max-width:80%;width:fit-content;padding:8px 12px;border-radius:16px 16px 2px 16px;background:var(--main);color:var(--on);overflow-wrap:anywhere}
+body{background-image:none;font-size:15px;line-height:1.7;font-family:"Hiragino Sans",sans-serif}
+header{background:none;border:0;border-bottom:3px solid var(--ink);box-shadow:none;transform:none;padding:4px}h1{border:0;background:none;padding:0}
+h2{transform:none;background:none;color:var(--ink);border-left:5px solid var(--main);padding:0 8px;font-size:16px}
+.c{border:1px solid color-mix(in srgb,var(--ink) 25%,transparent);box-shadow:none;border-radius:10px;padding:12px;margin:10px 0}
+#goal{border:2px solid var(--ink);margin-bottom:12px}#goal::after{display:none}
+button{box-shadow:none;border:1px solid color-mix(in srgb,var(--ink) 35%,transparent);background:var(--card);color:var(--ink);font-weight:500;min-height:36px}
+button[aria-pressed=true],button[data-a=post],button[data-a=step],button[data-a=set],button[data-a=send]{background:var(--main);color:var(--on)}
+.c button{margin-top:6px}nav button{min-height:40px}
+body.home #v{font-size:19px}body.home #v small,body.home #v button,body.home #v summary{font-size:16px}body.home #v textarea,body.home #v input{font-size:18px}body.home #v nav button{font-size:14px}
+body{background-image:radial-gradient(color-mix(in srgb,var(--ink) 14%,transparent) 1px,transparent 1.5px);background-size:7px 7px;font-family:"Hiragino Maru Gothic ProN",sans-serif}
+header{background:repeating-conic-gradient(from 0deg at 88% 50%,var(--card) 0 4deg,var(--ink) 4deg 4.5deg,var(--card) 4.5deg 9deg);border:3px solid var(--ink);box-shadow:5px 5px 0 var(--ink);transform:rotate(-1deg);padding:12px}
+h1{font-size:30px;font-weight:900;background:var(--card);border:3px solid var(--ink);padding:0 10px}
+h2{background:var(--ink);color:var(--card);border:0;display:table;padding:2px 14px;transform:skew(-10deg);font-weight:900}
+.c{border:3px solid var(--ink);border-radius:2px;box-shadow:4px 4px 0 var(--ink);margin:14px 2px}
+.c b{font-weight:900;font-size:1.1em;border-bottom:4px solid var(--sun)}
+#goal{border:3px solid var(--ink);border-radius:40px;margin-bottom:24px;font-weight:900}#goal::after{display:block}
+button{border:2px solid var(--ink);box-shadow:2px 2px 0 var(--ink);font-weight:800}button:active{transform:translate(2px,2px);box-shadow:none}
+.b{border:3px solid var(--ink);border-radius:24px 24px 2px 24px}
+</style></head><body><main>
+<header><h1>ひとコマ</h1><small>描く人のSNS（試作版：ほかの人の投稿はサンプルで、あなたの投稿はこの端末内だけ）</small></header>
+<nav><button data-t="home">ホーム</button><button data-t="find">検索</button><button data-t="note">通知</button><button data-t="goal">目標</button><button data-t="school">講座</button><button data-t="dm">DM</button><button data-t="com">仲間</button><button data-t="me">自分</button></nav>
+<div id="v"></div>
+</main><script>
+let s={};
+try{s=JSON.parse(localStorage.getItem('h1'))||{}}catch(e){}
+s=Object.assign({role:'漫画家志望',goal:'',need:5,count:0,done:[],posts:[],liked:{},com:{},lessons:[],bought:{},name:'',hid:'',bio:'',icon:'',rt:{},bm:{},fol:{}},s);
+let q='',who='',lv='',opened='',cat='',y0=null,chat='',room='';
+function sendDm(m){m.d=new Date().toLocaleTimeString('ja-JP',{hour:'2-digit',minute:'2-digit'});s.dm2=s.dm2||{};(s.dm2[chat]=s.dm2[chat]||[]).push(m)}
+document.addEventListener('change',e=>{
+const f=e.target.id=='dp'&&e.target.files[0];if(!f)return;
+const url=URL.createObjectURL(f),im=new Image();
+im.onload=()=>{const r=Math.min(1,600/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*r;c.height=im.height*r;c.getContext('2d').drawImage(im,0,0,c.width,c.height);sendDm({img:c.toDataURL('image/jpeg',.8)});URL.revokeObjectURL(url);save();draw()};
+im.src=url;
+});
+const rooms=()=>['ネーム部','イラスト練習会','作画研究所'].concat(s.rooms||[]);
+document.addEventListener('touchstart',e=>{y0=scrollY<=0?e.touches[0].clientY:null},{passive:true});
+document.addEventListener('touchend',e=>{if(y0!==null&&tab=='home'&&e.changedTouches[0].clientY-y0>90){try{s=Object.assign(s,JSON.parse(localStorage.getItem('h1'))||{})}catch(x){}msg='更新しました';draw();msg=''}y0=null});
+const av=(src,n)=>src?`<img class="av" src="${src}" alt="">`:`<span class="av">${esc(n[0])}</span>`;
+const btn=(a,i,on,y,no)=>`<button data-a="${a}" data-i="${i}" aria-pressed="${!!on}">${on?y:no}</button>`;
+let tab='home',msg='',img='',draft='';
+const samples=[{id:'a',n:'Gペン',r:'漫画家志望',t:'ネーム16ページ描き終えた！明日見直す'},{id:'b',n:'トーン',r:'イラストレーター志望',t:'今日の手の練習30個。親指がむずかしい'},{id:'c',n:'タップ穴',r:'アニメーター志望',t:'歩きの作画、やっと自然に動いた'}];
+const save=()=>{try{localStorage.setItem('h1',JSON.stringify(s));return true}catch(e){return false}};
+const esc=t=>String(t).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+const today=()=>new Date().toLocaleDateString('ja-JP');
+const $=id=>document.getElementById(id);
+const pic=d=>d.img?`<img src="${d.img}" alt="投稿した絵" style="display:block;width:100%">`:'';
+function card(p,mine){
+return `<div class="c">${s.rt[p.id]?'<small>🔁 あなたがリポスト</small><br>':''}${av(mine?s.icon:'',mine?s.name||'あ':p.n)}<b>${mine?esc(s.name||'あなた'):p.n}</b> ${mine&&s.hid?`<small>@${esc(s.hid)}</small>`:''} <small>${esc(mine?p.r:p.r+'・サンプル')}</small><br>${esc(p.t)}${pic(p)}
+<button data-a="like" data-i="${p.id}" aria-pressed="${!!s.liked[p.id]}">${s.liked[p.id]?'♥':'♡'}</button>${btn('rt',p.id,s.rt[p.id],'🔁✓','🔁')}${btn('bm',p.id,s.bm[p.id],'🔖✓','🔖')}${mine?'':btn('fol',p.id,s.fol[p.id],'フォロー中','フォローする')}${mine?'':`<button data-a="hide" data-i="${p.id}">非表示</button>`}${mine?`<button data-a="del" data-i="${p.id}">削除</button>`:''}
+<details ${opened==p.id?'open':''}><summary>💬 ${(s.com[p.id]||[]).length||''}</summary>${(s.com[p.id]||[]).map(m=>`<br><small>返信：${esc(m)}</small>`).join('')}<input id="c${p.id}" maxlength="80" aria-label="返信" placeholder="返信する"><button data-a="com" data-i="${p.id}">返信</button></details></div>`}
+function left(){if(!s.dl)return '';const n=Math.round((new Date(s.dl+'T00:00')-new Date().setHours(0,0,0,0))/864e5);return n>0?'締切まであと'+n+'日':n==0?'締切は今日':'締切を'+(-n)+'日過ぎました'}
+function entry(r,i){
+const own=(s.rooms||[]).includes(r),a=(s.apply||{})[r],enter=`<button data-a="enter" data-i="${i}">入る</button>`;
+return `<div class="c"><b>${esc(r)}</b><br><small>ホスト：${own?'あなた':'サンプルホスト'}</small><br>`+(own||a=='ok'?enter:a=='wait'?`<small>申請中</small> <button data-a="accept" data-i="${i}">承認された体験をする</button><button data-a="quit" data-i="${i}">取り下げる</button>`:`<input id="ap${i}" maxlength="60" aria-label="申請メッセージ" placeholder="ひとこと自己紹介"><button data-a="join" data-i="${i}">参加を申請</button>`)+'</div>'}
+function panel(){
+const rule=(s.rules||{})[room]||'本名や連絡先を書かない。人の作品をけなさない。';
+let h=`<div class="c"><b>ルール</b><br>${esc(rule)}</div>`;
+if(!(s.rooms||[]).includes(room))return h;
+const joined=(s.judge||{})[room]=='ok';
+h+=`<input id="rule" maxlength="100" aria-label="ルール" placeholder="新しいルール"><button data-a="rule">ルールを変更</button><div class="c"><b>メンバー</b><br>${esc(s.name||'あなた')}（ホスト）${joined?'<br>トーン（サンプル） <button data-a="judge" data-i="kick">退会させる</button>':''}</div>`;
+const j=(s.judge||{})[room];
+return h+`<div class="c"><b>ホスト管理</b><br>`+(j?`<small>サンプル申請を${j=='ok'?'承認':j=='kick'?'退会に':'お断り'}しました</small>`:`トーン（サンプル）「一緒に練習したいです」<br><button data-a="judge" data-i="ok">承認</button><button data-a="judge" data-i="no">お断り</button>`)+'</div>'}
+const teachers=[{id:'t1',n:'コマ先生',r:'漫画家',bio:'コマ割りを教えるサンプル講師'},{id:'t2',n:'いろ先生',r:'イラストレーター',bio:'光と影を教えるサンプル講師'},{id:'t3',n:'うごき先生',r:'アニメーター',bio:'作画を教えるサンプル講師'}];
+const sl=[{id:'x',who:'t1',name:'はじめてのコマ割り',price:500,desc:'視線の流れを作る基本（サンプル講座）'},{id:'y',who:'t2',name:'イラストの光と影',price:500,desc:'光源の決め方（サンプル講座）'},{id:'z',who:'t3',name:'歩きの作画入門',price:500,form:'グループ通話',desc:'重心の動かし方（サンプル講座）'}];
+const teacher=l=>teachers.find(t=>t.id==l.who);
+function profile(id){
+const l=s.lessons.concat(sl).find(x=>x.id==id);if(!l)return '';
+const t=teacher(l),n=t?t.n:s.name||'あなた';
+return `<button data-a="whoback">← 講座一覧</button><div class="c">${av(t?'':s.icon,n)}<b>${esc(n)}</b><br><small>${esc(t?t.r:l.by||s.role)}</small><br>${esc(t?t.bio:s.bio||'自己紹介はまだありません')}<br>講座：${esc(l.name)}<br>${t&&l.form=='グループ通話'?`<button data-a="dmto" data-i="${t.id}">DMを送る（お試し）</button>`:''}</div>`}
+function draw(){
+document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t==tab));
+let h='';
+if(tab=='home'){
+h=(s.goal?`<div class="c">🎯 ${esc(s.goal)}<br><small>${left()} ${s.count}/${s.need}回</small></div>`:'')+`<div class="c"><textarea id="t" maxlength="140" rows="2" aria-label="投稿" placeholder="今日は何を描いた？">${esc(draft)}</textarea>${pic({img})}<input id="f" type="file" accept="image/*" aria-label="絵を添付"><small>自分の絵だけ。本名・学校・連絡先は書かないでね</small><br><button data-a="post">投稿する</button> <small role="status">${msg}</small></div>`
++'<nav>'+[['','すべて'],['漫画家','漫画'],['イラスト','イラスト'],['アニメ','アニメ']].map(c=>`<button data-a="cat" data-i="${c[0]}" aria-pressed="${cat==c[0]}">${c[1]}</button>`).join('')+'</nav>'
++s.posts.filter(p=>p.r.startsWith(cat)).map(p=>card(p,true)).join('')+samples.filter(p=>p.r.startsWith(cat)&&!(s.hide||{})[p.id]).map(p=>card(p)).join('');
+}else if(tab=='find'){
+const all=s.posts.map(p=>[p,true]).concat(samples.map(p=>[p,false])).filter(x=>!(s.hide||{})[x[0].id]).filter(x=>!q||x[0].t.includes(q)||(x[0].n||s.name).includes(q));
+h=`<input id="q" aria-label="検索" placeholder="言葉や #タグ" value="${esc(q)}"><button data-a="find">検索する</button>`+(all.map(x=>card(...x)).join('')||'<p>見つかりませんでした</p>');
+}else if(tab=='note'){
+h='<h2>通知（サンプル）</h2>'+(samples.filter(p=>s.fol[p.id]).map(p=>`<div class="c">${p.n}さんがフォローを返しました</div>`).join('')+(s.posts.length?'<div class="c">Gペンさんがあなたの投稿にいいねしました</div>':'')||'<p>投稿やフォローをすると表示されます</p>');
+}else if(tab=='dm'){
+const dm=s.dm2||{},o=m=>typeof m=='string'?{t:m}:m,p=samples.concat(teachers).find(x=>x.id==chat);
+if(!p){h='<h2>メッセージ（お試し）</h2>'+samples.concat(teachers.filter(t=>dm[t.id])).map(x=>{const l=o((dm[x.id]||[]).slice(-1)[0]||'');return `<div class="c">${av('',x.n)}<b>${x.n}</b> <small>${l.d||''}</small><br><small>${esc(l.t||(l.img?'画像':'まだメッセージはありません'))}</small><br><button data-a="to" data-i="${x.id}">開く</button></div>`}).join('')}
+else{h=`<button data-a="list">← 一覧</button> ${av('',p.n)}<b>${p.n}</b>`+(dm[chat]||[]).map(o).map((m,i)=>`<div class="b">${esc(m.t||'')}${pic(m)}<small>${m.d||''} </small><button data-a="heart" data-i="${i}" aria-label="リアクション">${m.h?'♥':'♡'}</button><button data-a="unsend" data-i="${i}">削除</button></div>`).join('')+'<input id="m" maxlength="200" aria-label="メッセージ" placeholder="メッセージを入力"><button data-a="send">送信</button><label>画像を送る<input id="dp" type="file" accept="image/*"></label><small>相手には届きません</small>'}
+}else if(tab=='com'){
+if(room){h=`<button data-a="back">一覧へ戻る</button><h2>${esc(room)}</h2>${panel()}`+((s.talk||{})[room]||[]).map(m=>`<div class="c"><b>${esc(s.name||'あなた')}</b><br>${esc(m)}</div>`).join('')+'<input id="m" maxlength="200" aria-label="コミュニティへの投稿" placeholder="みんなに一言"><button data-a="say">投稿する</button>'}
+else{h='<h2>コミュニティ</h2>'+rooms().map((r,i)=>entry(r,i)).join('')+'<input id="rn" maxlength="30" aria-label="新しいコミュニティ名" placeholder="新しいコミュニティ名"><button data-a="make">作る</button>'}
+}else if(tab=='goal'){
+h=s.goal?`<div class="c" id="goal">${esc(s.goal)}<br><small>${left()}</small></div>${(s.log||[]).map(l=>`<div class="c">${esc(l)}</div>`).join('')}<input id="memo" maxlength="60" aria-label="途中経過" placeholder="今日はどこまで進んだ？"><div class="c">${s.count} / ${s.need} 回<progress value="${s.count}" max="${s.need}"></progress><button data-a="step">今日の分ができた</button><button data-a="drop">やめる</button><br><label><input type="checkbox" id="share" style="width:auto"> 達成したらホームに投稿</label></div>`
+:`<h2>目標を決める</h2><input id="g" maxlength="60" aria-label="目標" placeholder="例：クロッキー10枚を5日"><label>何回で達成？<input id="n" type="number" min="1" max="100" value="5"></label><label>締切日<input id="dl" type="date"></label><button data-a="set">目標にする</button>`;
+if(msg)h+=`<p role="status">${msg}</p>`;
+}else if(tab=='school'){
+const pro=['漫画家','イラストレーター','アニメーター'].includes(s.role);
+h=pro?'<h2>講座を作る</h2><div class="c"><input id="ln" maxlength="40" aria-label="講座名" placeholder="講座名（例：ネームの切り方）"><input id="lp" type="number" min="100" max="50000" aria-label="価格（円）" placeholder="価格（円）"><textarea id="ld" maxlength="200" aria-label="内容" placeholder="学べる内容"></textarea><label>レベル<select id="lv"><option>初心者</option><option>中級者</option><option>デビュー目前</option></select></label><label>形式<select id="lf"><option>動画</option><option>添削</option><option>グループ通話</option></select></label><label>定員<input id="lc" type="number" min="1" max="100" value="5"></label><input id="lr" maxlength="60" aria-label="受講条件" placeholder="受講条件（例：ネームを1本描いた人）"><button data-a="open">講座を公開（お試し）</button></div>':'<p>講座を開くには「自分」タブで「漫画家」「イラストレーター」「アニメーター」のどれかを選んでください（お試しログイン）。</p>';
+h+='<h2>講座一覧</h2><nav>'+['','初心者','中級者','デビュー目前'].map(x=>`<button data-a="lvl" data-i="${x}" aria-pressed="${lv==x}">${x||'すべて'}</button>`).join('')+'</nav>'+s.lessons.concat(sl).filter(l=>!lv||(l.level||'初心者')==lv).map(l=>`<div class="c"><b>${esc(l.name)}</b><br><button data-a="who" data-i="${l.id}">講師：${esc(teacher(l)?teacher(l).n:s.name||'あなた')}</button><br>${esc(l.desc)}<br><small>レベル：${esc(l.level||'初心者')}／形式：${esc(l.form||'動画')}／定員：${l.cap||10}人<br>条件：${esc(l.req||'なし')}<br>返金：開始前のキャンセルは全額（案）</small><br>${Number(l.price)}円<br>${l.id.startsWith('l')&&pro?'':s.bought[l.id]?'':`<label><input type="checkbox" id="ok${l.id}" style="width:auto"> 条件を読みました（18歳未満は保護者の同意があります）</label><br>`}${l.id.startsWith('l')&&pro?'<small>あなたの講座</small>':s.bought[l.id]?`<small>申し込み済み（お試し・支払いなし）</small> <button data-a="cancel" data-i="${l.id}">キャンセル</button>`:`<button data-a="buy" data-i="${l.id}">申し込む（お試し）</button>`}</div>`).join('')+`<p role="status">${msg}</p>`;
+if(who)h=profile(who);
+}else{
+const n=s.done.length;
+const badges=[[1,'はじめの一コマ'],[5,'連載中'],[10,'単行本']].filter(b=>n>=b[0]).map(b=>b[1]);
+h=`<div class="c">${av(s.icon,s.name||'あ')}<label>アイコン<input id="ic" type="file" accept="image/*"></label><input id="nm" maxlength="20" aria-label="名前" placeholder="ニックネーム" value="${esc(s.name)}"><input id="hd" maxlength="15" aria-label="ユーザーID" placeholder="ユーザーID" value="${esc(s.hid)}"><textarea id="bio" maxlength="160" aria-label="自己紹介" placeholder="自己紹介">${esc(s.bio)}</textarea><button data-a="prof">アカウントを保存</button> <small role="status">${msg}</small><br><button data-a="unhide">非表示を解除</button><br>フォロー中 ${Object.values(s.fol).filter(Boolean).length}<br><label>志望<select id="role">${['漫画家志望','イラストレーター志望','アニメーター志望','漫画家','イラストレーター','アニメーター'].map(r=>`<option${r==s.role?' selected':''}>${r}</option>`).join('')}</select></label>投稿 ${s.posts.length}・達成 ${n}<br>バッジ：${badges.join('、')||'目標を1つ達成すると獲得'}</div><h2>達成の記録</h2>`
++(s.done.map(d=>`<div class="c">${pic(d)}${esc(d.t)}<br><small>${d.d}</small>${(d.log||[]).map(l=>`<br><small>${esc(l)}</small>`).join('')}</div>`).join('')||'<small>まだありません</small>')
++'<h2>保存した投稿</h2>'+(s.posts.filter(p=>s.bm[p.id]).map(p=>card(p,true)).join('')+samples.filter(p=>s.bm[p.id]).map(p=>card(p)).join('')||'<small>まだありません</small>');
+}
+document.body.classList.toggle('home',tab=='home');
+$('v').innerHTML=h;
+}
+document.addEventListener('input',e=>{if(e.target.id=='t')draft=e.target.value});
+document.addEventListener('change',e=>{
+if(e.target.id=='role'){s.role=e.target.value;save()}
+const f=e.target.id=='f'&&e.target.files[0];if(!f)return;
+const url=URL.createObjectURL(f),im=new Image();
+im.onload=()=>{const r=Math.min(1,800/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*r;c.height=im.height*r;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);img=c.toDataURL('image/jpeg',.8);URL.revokeObjectURL(url);if(tab=='home')draw()};
+im.onerror=()=>{alertMsg('この画像は読み込めませんでした')};
+im.src=url;
+});
+document.addEventListener('change',e=>{
+const f=e.target.id=='ic'&&e.target.files[0];if(!f)return;
+const url=URL.createObjectURL(f),im=new Image();
+im.onload=()=>{const c=document.createElement('canvas'),m=Math.min(im.width,im.height);c.width=c.height=128;c.getContext('2d').drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,128,128);s.icon=c.toDataURL('image/jpeg',.85);URL.revokeObjectURL(url);if($('nm')){s.name=$('nm').value.trim();s.hid=$('hd').value.replace(/[^A-Za-z0-9_]/g,'');s.bio=$('bio').value.trim()}save();if(tab=='me')draw()};
+im.src=url;
+});
+function alertMsg(m){let e=$('toast');if(!e){e=document.createElement('div');e.id='toast';e.setAttribute('role','alert');e.style.cssText='position:fixed;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom,0px));padding:8px;background:var(--ink);color:var(--card);text-align:center;z-index:5';document.body.append(e)}e.textContent=m;e.hidden=false;clearTimeout(e.t);e.t=setTimeout(()=>e.hidden=true,3000)}
+document.addEventListener('click',e=>{
+const b=e.target.closest('button');if(!b)return;
+const a=b.dataset.a,i=b.dataset.i;msg='';
+if(b.dataset.t){tab=b.dataset.t;who='';img='';chat='';room=''}
+const add=t=>s.posts.unshift({id:'p'+Date.now(),r:s.role,t:t,img:img});
+if(a=='post'){const t=$('t').value.trim();if(!t&&!img)return;add(t);img='';draft=''}
+if(a=='rt'||a=='bm'||a=='fol')s[a][i]=!s[a][i];
+if(a=='cat')cat=i;
+if(a=='to')chat=i;
+if(a=='list')chat='';
+if(a=='heart'){const l=s.dm2[chat],m=typeof l[i]=='string'?{t:l[i]}:l[i];m.h=!m.h;l[i]=m}
+if(a=='unsend')s.dm2[chat].splice(i,1);
+if(a=='send'){const t=$('m').value.trim();if(!t)return;sendDm({t:t})}
+if(a=='say'){const t=$('m').value.trim();if(!t)return;s.talk=s.talk||{};(s.talk[room]=s.talk[room]||[]).push(t)}
+if(a=='join'){const t=$('ap'+i).value.trim();if(!t){alertMsg('自己紹介を入力してください');return}(s.apply=s.apply||{})[rooms()[i]]='wait'}
+if(a=='accept')s.apply[rooms()[i]]='ok';
+if(a=='quit')delete s.apply[rooms()[i]];
+if(a=='judge')(s.judge=s.judge||{})[room]=i;
+if(a=='who')who=i;
+if(a=='whoback')who='';
+if(a=='dmto'){tab='dm';chat=i}
+if(a=='rule'){const t=$('rule').value.trim();if(!t)return;(s.rules=s.rules||{})[room]=t}
+if(a=='enter')room=rooms()[i];
+if(a=='back')room='';
+if(a=='make'){const t=$('rn').value.trim();if(!t||rooms().includes(t))return;(s.rooms=s.rooms||[]).push(t)}
+if(a=='find')q=$('q').value.trim();
+if(a=='prof'){s.name=$('nm').value.trim();s.hid=$('hd').value.replace(/[^A-Za-z0-9_]/g,'');s.bio=$('bio').value.trim();msg='保存しました'}
+if(a=='like')s.liked[i]=!s.liked[i];
+if(a=='com'){const t=$('c'+i).value.trim();if(!t)return;(s.com[i]=s.com[i]||[]).push(t)}
+if(a=='del'&&!b.dataset.ok){b.dataset.ok=1;b.textContent='もう一度押すと削除';return}
+if(a=='hide'){s.hide=s.hide||{};s.hide[i]=true;alertMsg('非表示にしました。「自分」タブで戻せます')}
+if(a=='unhide')s.hide={};
+if(a=='com')opened=i;
+if(a=='del')s.posts=s.posts.filter(p=>p.id!=i);
+if(a=='set'){const g=$('g').value.trim();if(!g)return;s.goal=g;s.last='';s.count=0;s.dl=$('dl').value;s.log=[];s.need=Math.min(100,Math.max(1,parseInt($('n').value)||1))}
+if(a=='drop')s.goal='';
+if(a=='open'){const name=$('ln').value.trim(),price=parseInt($('lp').value),desc=$('ld').value.trim();if(!name||!desc||!(price>=100&&price<=50000)){alertMsg('講座名・内容・価格（100〜50000円）を入力してください');return}s.lessons.unshift({id:'l'+Date.now(),name:name,price:price,desc:desc,by:s.role,level:$('lv').value,form:$('lf').value,cap:Math.min(100,Math.max(1,parseInt($('lc').value)||1)),req:$('lr').value.trim()})}
+if(a=='lvl')lv=i;
+if(a=='cancel')delete s.bought[i];
+if(a=='buy'){if(!$('ok'+i).checked){alertMsg('条件の確認にチェックしてください');return}s.bought[i]=true;msg='お試しの申し込みです。お金はかかりません'}
+if(a=='step'){if(s.last==today()){alertMsg('今日の分は記録済みです。また明日！');return}s.last=today();const share=$('share').checked;s.count++;(s.log=s.log||[]).push(today()+' '+($('memo').value.trim()||'できた'));if(s.count>=s.need){s.done.unshift({t:s.goal,d:today(),log:s.log});if(share){add('目標達成！「'+s.goal+'」');s.com[s.posts[0].id]=['（サンプル）Gペン：おめでとう！','（サンプル）トーン：おつかれさま！']}s.goal='';msg='達成おめでとう！'}else{draw();$('share').checked=share;save();return}}
+if(!save())msg='保存できませんでした。閉じると消えます';
+draw();
+});
+draw();
+</script></body></html>
